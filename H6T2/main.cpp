@@ -8,6 +8,7 @@ int main(int argc, char *argv[])
     Person objPerson;
     objPerson.getJsonData();
 
+
     // Set up code that uses the Qt event loop here.
     // Call a.quit() or a.exit() to quit the application.
     // A not very useful example would be including

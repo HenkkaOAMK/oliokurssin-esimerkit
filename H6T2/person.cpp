@@ -1,5 +1,6 @@
 #include "person.h"
 
+
 Person::Person(QObject *parent)
     : QObject{parent}
 {}
@@ -24,11 +25,25 @@ void Person::getJsonData()
         QJsonDocument json_doc=QJsonDocument::fromJson(response_data);
         QJsonArray json_array = json_doc.array();
 
-        qDebug()<<"Eka etunimi ja sukunimi";
-        qDebug()<<json_array.at(0)["firstname"].toString()
-                <<json_array.at(0)["lastname"].toString();
+        //qDebug()<<"Eka etunimi ja sukunimi";
+        //qDebug()<<json_array.at(0)["firstname"].toString()
+        //        <<json_array.at(0)["lastname"].toString();
+
+        QVector<PersonData> personList;
+        for(const QJsonValue &value: json_array){
+            if(value.isObject()){
+                PersonData objP = PersonData::mapJson(value.toObject());
+                personList.append(objP);
+            }
+        }
+        for(const PersonData objPersonData: personList){
+            qDebug()<<objPersonData.id<<": "<<objPersonData.firstname
+                     <<": "<<objPersonData.lastname;
+        }
 
         reply->deleteLater();
+
+        //QCoreApplication::quit();
     });
 
 }
