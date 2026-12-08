@@ -22,6 +22,8 @@ private:
     QString pName;
 signals:
     void nameChanged(QString);
+private slots:
+    void btnSaveClickedSlot();
 
 };
 

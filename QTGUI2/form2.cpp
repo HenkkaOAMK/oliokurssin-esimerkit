@@ -7,6 +7,7 @@ Form2::Form2(QString cn, QWidget *parent)
 {
     ui->setupUi(this);
     ui->labelCompany->setText(cn);
+    connect(ui->btnSaveName, &QPushButton::clicked, this, &Form2::btnSaveClickedSlot);
 }
 
 Form2::~Form2()
@@ -18,7 +19,14 @@ void Form2::setPName(const QString &newPName)
 {
     pName = newPName;
     ui->textName->setText(pName);
+    qDebug("Test1");
+}
+
+void Form2::btnSaveClickedSlot()
+{
+    pName=ui->textName->text();
     emit nameChanged(pName);
+    qDebug("Test2");
     this->close();
 }
 

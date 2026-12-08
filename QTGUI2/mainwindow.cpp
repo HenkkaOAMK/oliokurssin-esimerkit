@@ -25,7 +25,10 @@ void MainWindow::btnOpenForm2Slot()
 
 }
 
-void MainWindow::showNewNameSLot(QString n)
+void MainWindow::showNewNameSLot(QString nameFromForm2)
 {
-    ui->labelNewName->setText(n);
+    qDebug("Test3");
+    qDebug()<<nameFromForm2;
+    ui->labelNewName->setText(nameFromForm2);
+    ui->textName->setText(nameFromForm2);
 }
