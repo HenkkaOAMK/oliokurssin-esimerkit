@@ -17,6 +17,11 @@ Car::Car()
     year=2026;
 }
 
+Car::~Car()
+{
+    cout<<"Car olio tuhottu"<<endl;
+}
+
 void Car::display()
 {
     cout<<make<<", "<<model<<", "<<year<<endl;

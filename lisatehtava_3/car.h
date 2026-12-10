@@ -5,7 +5,7 @@ using namespace std;
 
 class Car
 {
-private:
+protected:
     string make;
     string model;
     int year;
@@ -13,8 +13,10 @@ private:
 public:
     Car(const string &ma, const string &mo, int ye);
     Car(const string &ma, const string &mo);
+    virtual void display();
     Car();
-    void display();
+    ~Car();
+
 };
 
 #endif // CAR_H
